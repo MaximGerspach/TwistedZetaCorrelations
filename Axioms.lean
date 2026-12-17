@@ -7,7 +7,7 @@
   `Statement.lean` and `Corollaries.lean`.  Both `#print axioms` lines should report
   `[propext, Classical.choice, Quot.sound]`, the standard axioms of Lean and Mathlib.
 -/
-import LeanAI
+import TwistedCorrelations
 
 example : TwistedCorrelations.MainTheorem := TwistedCorrelations.Proof.mainTheorem
 example : TwistedCorrelations.Corollaries := TwistedCorrelations.Proof.corollaries

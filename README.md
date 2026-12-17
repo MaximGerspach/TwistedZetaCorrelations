@@ -6,8 +6,8 @@ Lean formalization of the paper *Twisted Correlations of Zeta Zeros*, joint with
 
 | Paper | Statement | Proof |
 |---|---|---|
-| Theorem 1.2 | `MainTheorem` in `LeanAI/TwistedCorrelations/Statement.lean` | `TwistedCorrelations.Proof.mainTheorem` |
-| Corollaries 1.3 and 1.4 | `Corollaries` in `LeanAI/TwistedCorrelations/Corollaries.lean` | `TwistedCorrelations.Proof.corollaries` |
+| Theorem 1.2 | `MainTheorem` in `TwistedCorrelations/Statement.lean` | `TwistedCorrelations.Proof.mainTheorem` |
+| Corollaries 1.3 and 1.4 | `Corollaries` in `TwistedCorrelations/Corollaries.lean` | `TwistedCorrelations.Proof.corollaries` |
 
 `R T q φ g` is the twisted `n`-level correlation `R_n^{(q)}(f,T)`: the sum over `n`-tuples of
 distinct nontrivial zeros `1/2 + iγ`, counted with multiplicity, of
@@ -28,8 +28,48 @@ assumed.
   or integral the value `0`.
 
 The constants depend only on `n`, `δ`, `φ`, the weights and the constant in `ab ≪ T^σ`.
-`LeanAI/TwistedCorrelations/Proof/BLUEPRINT.md` maps the results of the paper to their Lean
+`TwistedCorrelations/Proof/BLUEPRINT.md` maps the results of the paper to their Lean
 names.
+
+## Why these are the paper's statements
+
+Every definition in `Statement.lean` and `Corollaries.lean` is named after the object of the
+paper it transcribes, and its comment gives the label of the formula.  The points where a
+choice had to be made:
+
+- **Zeros.** The nontrivial zeros are the zeros of Mathlib's `riemannZeta` with
+  `0 < Re s < 1`.  A zero of order `m` appears as `m` entries of the list `ZeroIndex`, and `R`
+  sums over injective maps `Fin n ↪ ZeroIndex`, that is over tuples of distinct entries, so a
+  multiple zero can occur several times in a tuple, as in the paper.  `γ` is defined by
+  `ρ = 1/2 + iγ` and is complex, since RH is not assumed.
+- **δ-functions.** `∫ F(x) δ(x₁ + ⋯ + xₙ) dx` is the integral over the hyperplane, with `x₁`
+  eliminated; `δ((x₁ + ⋯ + x_c)/c) = c δ(x₁ + ⋯ + x_c)`; and for `c = 0` the δ-factor is `1`.
+- **The main term.** `fc` transcribes the definition of `f_c^{(q)}` term by term: the triples
+  `(𝒜, ℬ, 𝒞)`, the partitions `F_𝒜`, `F_ℬ` with the Möbius function of the partition lattice,
+  the Dirichlet convolutions of `Λ_y`, the point `z(y, x)`, and for `c = 0` the variable fixed
+  at `0`.  The proof also shows that `fc` agrees with the paper's second form `f̃_c^{(q)}` of
+  the main term (Proposition 6.3), which is a check on the transcription.
+- **Uniformity.** The constants `C` and `T₀` are chosen after `n`, `δ`, `φ`, the weights and
+  `κ`, and before `T`, `a`, `b` (or `q`) and `σ`.
+- **Convergence.** Lean gives a divergent sum or integral the value `0`, so an asymptotic
+  formula alone could hold for the wrong reason.  `Convergence` and `CorConvergence` assert
+  that every series and integral in the statements converges absolutely; they are proved too.
+
+`Checks.lean` and `CorChecks.lean` prove that the definitions behave as the paper says:
+
+- every nontrivial zero has finite positive order, so it does appear in the list (`order_pos`);
+- the two normalisations of the δ-functions are consistent (`integralDeltaSum_coarea`,
+  `integralDeltaMean_two`);
+- the phases of `Λ_y` and `q^{(z)}` fit together: the integrand of `f_c^{(q)}` is invariant
+  under translating all variables by `(t, …, t)` (`fcIntegrand_add`);
+- for `q = 1` the main term is that of Rudnick–Sarnak (`mainTerm_one`), and for `n = 1` and
+  `q` a prime power it is that of Landau–Gonek (`mainTerm_n_one`); the main terms of the
+  corollaries agree with that of Theorem 1.2 in these cases (`cor13_mainTerm_one`,
+  `cor13_mainTerm_n_one`, `cor14_mainTerm_n_one`);
+- without the phase, the sum in Corollary 1.4 is the case `r = 1` of `I_n^{(r)}(f)`
+  (`cor14Sum_eq_Iterm`), with the paper's coefficient `n!/(c! (n-c))` (`cor14_factor`);
+- the hypotheses can be satisfied for every large `T`, so no part is vacuous
+  (`satisfiable_rational`, `satisfiable_irrational`, `satisfiable_symmetric`).
 
 ## Verifying
 
