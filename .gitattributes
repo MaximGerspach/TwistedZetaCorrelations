@@ -1,0 +1,3 @@
+# Keep LF everywhere: the frozen statements are checked by SHA-256 of their bytes
+# (verify-statement.ps1), so checkouts must not convert line endings.
+* text=auto eol=lf
