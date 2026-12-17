@@ -11,8 +11,7 @@ The final theorem `TwistedCorrelations.Proof.mainTheorem : MainTheorem` (file
 the main theorem is proved: `#print axioms mainTheorem` gives
 `[propext, Classical.choice, Quot.sound]`.
 
-Corollaries 1.3 and 1.4 are stated in `Corollaries.lean`, frozen like `Statement.lean`
-(`verify-statement.ps1` checks both), and proved in `Cor/`:
+Corollaries 1.3 and 1.4 are stated in `Corollaries.lean` and proved in `Cor/`:
 `TwistedCorrelations.Proof.corollaries : Corollaries` (file `Cor/Main.lean`), with the same
 three axioms.  See the second table and deviation 12.
 
@@ -95,7 +94,7 @@ three axioms.  See the second table and deviation 12.
 | [RS1] Proposition 4.3, with (4.35) | `Yloc_eq_Xloc` | RS41/Kac | **proved** |
 | facts about `U_G` | `bsum_embG`, `integrable_subInt`, `subInt_congr` | RS41/Basic | **proved** |
 | absolute convergence of `C_n^{(q)}` | `summable_unr` | Sec2/Unr | **proved** |
-| `Convergence` (part of the frozen theorem) | `convergence` | Convergence | **proved** |
+| `Convergence` (part of `MainTheorem`) | `convergence` | Convergence | **proved** |
 
 ### Corollaries 1.3 and 1.4
 
@@ -103,7 +102,7 @@ three axioms.  See the second table and deviation 12.
 |---|---|---|---|
 | Corollary 1.3 [cor:Smallab] | `corollary13` | Cor/Main | **proved** |
 | Corollary 1.4 [cor:absquarefree] | `corollary14` | Cor/Main | **proved** |
-| `CorConvergence` (part of the frozen corollaries) | `corConvergence` | Cor/Integrable | **proved** |
+| `CorConvergence` (part of `Corollaries`) | `corConvergence` | Cor/Integrable | **proved** |
 | the main term of Theorem 1.2 (i) as a combination of `Φ_c(χ) = ∫ f̂_χ W_c δ` | `decomp` | Cor/Decomp | **proved** |
 | linearity of `Φ_c` | `phi_sum`, `phi_const_mul`, `phi_sub` | Cor/PhiLin | **proved** |
 | `\|Φ_c(χ)\| ≪ sup \|χ\|` for `supp χ ⊆ K(σ)`, `σ < 2`, from [RS1] Theorem 4.1 | `phi_bound` | Cor/PhiBound | **proved** |
@@ -257,7 +256,7 @@ three axioms.  See the second table and deviation 12.
    * **Corollary 1.4** is an exact identity: for `q = p` the main term of Theorem 1.2 (i) equals
      `N(T) k(𝐡)/√p · (log p/log T) · cor14Sum` with no error, so the error is that of
      Theorem 1.2 (i).
-   * As for the main theorem, the frozen statement also asserts that the integrals in
+   * As for the main theorem, the statement also asserts that the integrals in
      `I_n^{(r)}` and in Corollary 1.4 converge (`CorConvergence`).
 
 ## External sources

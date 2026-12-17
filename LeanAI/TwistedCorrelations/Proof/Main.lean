@@ -1,6 +1,6 @@
 /-
-  The main theorem of "Twisted Correlations of Zeta Zeros", as stated in the frozen
-  file `Statement.lean`.
+  The main theorem of "Twisted Correlations of Zeta Zeros", as stated in
+  `Statement.lean`.
 -/
 import LeanAI.TwistedCorrelations.Proof.Distinct
 

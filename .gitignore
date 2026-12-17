@@ -1,7 +1,2 @@
 /.lake
 /logs
-
-# Local helper scripts, not part of the project
-/setup.ps1
-/check.ps1
-/watch.ps1

@@ -3,7 +3,7 @@
 
       lake env lean Axioms.lean
 
-  The two `example`s check that the proofs have exactly the types stated in the frozen files
+  The two `example`s check that the proofs have exactly the types stated in
   `Statement.lean` and `Corollaries.lean`.  Both `#print axioms` lines should report
   `[propext, Classical.choice, Quot.sound]`, the standard axioms of Lean and Mathlib.
 -/
