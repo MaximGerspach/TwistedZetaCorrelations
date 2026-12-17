@@ -1,5 +1,5 @@
 /-
-  The regrouping at the start of the proof of Proposition 5.2: the sum over partitions `F`
+  The regrouping at the start of the proof of Proposition 6.2: the sum over partitions `F`
   of `{1, …, n}` and blocks `S_𝒜`, `S_ℬ` of `F` becomes a sum over `(𝒜, ℬ, 𝒞)` and
   partitions `F_𝒜`, `F_ℬ`, `F_𝒞` of the three sets, with `μ(F) = μ(F_𝒜) μ(F_ℬ) μ(F_𝒞)`.
   Here `F_𝒞` and its pairings are partitions of `{1, …, |𝒞|}`, transported to `𝒞` by the
@@ -588,7 +588,7 @@ end Outer
 
 end Regroup
 
-/-- The regrouping of Proposition 5.2. -/
+/-- The regrouping of Proposition 6.2. -/
 theorem regroup52 (ψ : (Fin n → ℝ) → ℂ) (T : ℝ) (a b : ℕ) :
     ∑ F : Partn n, (muPart F : ℂ) * ∑ SA ∈ F.parts.powerset, ∑ SB ∈ F.parts.powerset,
       (if Disjoint SA SB then

@@ -1,7 +1,7 @@
 /-
   Integrating a test function over the variables of the blocks of `F_𝒜` and `F_ℬ` gives a
   test function of the variables in `𝒞 = (𝒜 ∪ ℬ)ᶜ`, with the same support condition.  This
-  is what allows [RS1, Theorem 4.1] to be applied to `φ_{𝒜,ℬ}` in Proposition 5.2.
+  is what allows [RS1, Theorem 4.1] to be applied to `φ_{𝒜,ℬ}` in Proposition 6.2.
 -/
 import LeanAI.TwistedCorrelations.Proof.P52.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Convolution

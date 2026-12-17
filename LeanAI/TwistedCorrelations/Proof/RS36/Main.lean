@@ -1,7 +1,7 @@
 /-
-  [RS1] Lemma 3.6 (`RS_Lemma3_6`).  The statement was in `RudnickSarnak.lean`; it is here because
-  its proof uses the hyperplane integrals of Section 3 (`Sec3.norm_intDelta_le_sum`), which come
-  after that file.
+  [RS1] Lemma 3.6 (`RS_Lemma3_6`).  It is stated here rather than in `RudnickSarnak.lean`
+  because its proof uses the hyperplane integrals of Section 3 (`Sec3.norm_intDelta_le_sum`),
+  which come after that file.
 
   Proof, following [RS1].  Let `f_j = g_j` for `j ∈ 𝒮±` and `f_j = g_{j,T}` for `j ∈ 𝒮₀`.
   * (3.45): dropping the cut-off `|y_ℓ| ≤ T^{δ/3}` changes the integral by `≪ T^{-δ/3} (log T)^{2n}`:
@@ -275,7 +275,7 @@ theorem lemma3_6_of_asymp {n : ℕ} (hn : 0 < n) {g : Fin n → ℝ → ℂ} (hg
 
 end RS36.MainAux
 
-/-- **[RS1, Lemma 3.6]**, as used in the proof of Proposition 3.1++: the integral of
+/-- **[RS1, Lemma 3.6]**, as used in the proof of Proposition 3.7 [Prop3.1++]: the integral of
 `∏_{i ∈ 𝒮±} g_i(y_i) ∏_{ℓ ∈ 𝒮₀} g_{ℓ,T}(y_ℓ)` over
 `V = {Σ y = 0, |y_ℓ| ≤ T^{δ/3} for ℓ ∈ 𝒮₀}` is `(log T)^{|𝒮₀|} (k(𝐡)/2π + O(1/log T))`. -/
 theorem RS_Lemma3_6 {n : ℕ} (hn : 0 < n) {g : Fin n → ℝ → ℂ} (hg : AreWeights g) {δ : ℝ}

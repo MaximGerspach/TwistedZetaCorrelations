@@ -132,7 +132,7 @@ theorem filter_length_zero_of_pos {m : ℕ} (hm : 0 < m) :
 theorem W_zero (x : Fin 0 → ℝ) : W 0 x = 1 := by simp [W]
 
 /-- `I_n^{(0)}(f) = ∫ f(x) W_n(x) δ((x₁+⋯+xₙ)/n) dx`.  Compare `mainTerm_one` in `Checks.lean`
-(and `mainTerm_one_eq` below): for `q = 1` the main term of Corollary 1.3 is that of
+(and `cor13_mainTerm_one` below): for `q = 1` the main term of Corollary 1.3 is that of
 Theorem 1.2. -/
 theorem Iterm_zero {n : ℕ} (φ : (Fin n → ℝ) → ℂ) :
     Iterm 0 φ = integralDeltaMean n fun x => fOf φ (fun l => (x l : ℂ)) * (W n x : ℂ) := by
@@ -224,7 +224,7 @@ theorem fOf_one (φ : (Fin 1 → ℝ) → ℂ) (x : Fin 1 → ℂ) : fOf φ x = 
 theorem cor14Sum_one (T : ℝ) (p : ℕ) (φ : (Fin 1 → ℝ) → ℂ) : cor14Sum T p φ = -φ 0 := by
   simp [cor14Sum, fOf_one]
 
-/-- For `n = 1`, `I_1^{(1)}(f) = -φ(0)` (paper, lines 237--239). -/
+/-- For `n = 1`, `I_1^{(1)}(f) = -φ(0)` (paper, "Special cases of Theorem 1.2"). -/
 theorem Iterm_one_one (φ : (Fin 1 → ℝ) → ℂ) : Iterm 1 φ = -φ 0 := by
   rw [← cor14Sum_eq_Iterm one_pos 2, cor14Sum_one]
 

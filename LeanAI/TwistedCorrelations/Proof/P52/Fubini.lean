@@ -1,6 +1,6 @@
 /-
   "Pulling the integration over the variables `w_ℓ` with `ℓ ∈ 𝒜 ∪ ℬ` to the inside" in the
-  proof of Proposition 5.2: an integral over `U_G` (`G` a partition of `𝒞`) of the
+  proof of Proposition 6.2: an integral over `U_G` (`G` a partition of `𝒞`) of the
   function `φ_{𝒜,ℬ}`-term is an integral over the affine subspace of the glued partition.
 
   Write `C = (A ∪ B)ᶜ`, enumerated increasingly by `C.orderEmbOfFin hc`.

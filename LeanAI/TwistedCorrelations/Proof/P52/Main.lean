@@ -1,5 +1,5 @@
 /-
-  **Proposition 5.2** [prop:5.2], the identity part: assembled from the steps in this folder.
+  **Proposition 6.2** [prop:5.2], the identity part: assembled from the steps in this folder.
 -/
 import LeanAI.TwistedCorrelations.Proof.P52.PairsAB
 import LeanAI.TwistedCorrelations.Proof.P52.Regroup
@@ -16,7 +16,7 @@ open RS41
 
 variable {n : ℕ}
 
-/-- The identity of Proposition 5.2: the main terms of Proposition 6.1, summed against
+/-- The identity of Proposition 6.2: the main terms of Proposition 6.1, summed against
 `μ(F)`, give the main term with the functions `f̃_c^{(q)}` of (23oct.1).  It needs neither
 `T > 1` nor any condition on `a` and `b`: it is an identity of finite sums of integrals. -/
 theorem prop52 {φ : (Fin n → ℝ) → ℂ} (hφ : IsTest φ) (T : ℝ) (a b : ℕ) {σ : ℝ}

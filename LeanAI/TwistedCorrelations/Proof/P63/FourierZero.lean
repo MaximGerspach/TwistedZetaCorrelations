@@ -601,7 +601,7 @@ lemma phase_Ψ (L : ℝ) (x : Fin 0 → ℝ) (y' s' : Fin k → ℝ) (v : Fr FA 
   exact this
 
 include hAB hj₁ in
-/-- **Step (a)**: with `y_{P₁} = 0`, `F_q(y)` is the Fourier transform of `D'` at `y'`. -/
+/-- With `y_{P₁} = 0`, `F_q(y)` is the Fourier transform of `D'` at `y'`. -/
 lemma Fq_extK {ψ : (Fin (m + 1) → ℝ) → ℂ} (hψ : IsTest ψ) (L : ℝ) (x : Fin 0 → ℝ)
     (y' : Fin k → ℝ) :
     Fq FA FB hc x ψ L (extK (blk FA FB hc j₁) κ 0 y') = hatPi (Dp κ ψ L) y' := by

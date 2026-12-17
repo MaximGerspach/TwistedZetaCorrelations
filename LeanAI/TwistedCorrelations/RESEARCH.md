@@ -4,6 +4,13 @@ Survey made on 16 December 2026 for the proof of Theorem 1.2 in *Twisted
 Correlations of Zeta Zeros*.  The rows follow the paper's own proof, because the
 formal proof is meant to follow it too.
 
+The survey was made before the proof was written, and its "Status" column describes
+that moment.  Everything marked "To prove" or "Not found" has since been proved in
+`Proof/` (see `Proof/BLUEPRINT.md`).  Of the outside libraries only `zeta23` is used,
+through the 59 files copied to `Zeta23/` (see `Zeta23/PORTED.md`); Möbius inversion
+over set partitions is proved in `Proof/Sec6/Mobius.lean` rather than taken from
+`formal-papers`.
+
 "Read" means: the Lean statement was read in the source code.  None of the outside
 libraries has been built or axiom-checked on this machine.
 
@@ -18,7 +25,7 @@ libraries has been built or axiom-checked on this machine.
 | [QuantQJ/kerr-zeta-lean](https://github.com/QuantQJ/kerr-zeta-lean), [QuantQJ/weil-gaussian-lean](https://github.com/QuantQJ/weil-gaussian-lean), [cc-chen-tech/riemann-pnt-lean4](https://github.com/cc-chen-tech/riemann-pnt-lean4) | Other versions of the explicit formula and of zero counting | v4.35.0 / not checked / v4.33.0-rc2 | README only; fallback |
 
 `zeta23` is Apache-2.0 licensed and was written by Claude under the direction of
-the paper's authors, as its README says.  Its definitions of nontrivial zero,
+the authors of arXiv:2608.13637, Levent Alpöge and Ralph Furman, as its README says.  Its definitions of nontrivial zero,
 multiplicity, `γ = (ρ - 1/2)/i` and `h` agree with the ones in `Statement.lean`.
 The parts we need are 59 of its 313 files (about 19,500 of 97,000 lines).
 

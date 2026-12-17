@@ -35,7 +35,7 @@ theorem ftil_eq_fc {n : ℕ} (hn : 0 < n) {φ : (Fin n → ℝ) → ℂ} (hφ : 
 
 /-! ### Assembly of the three parts -/
 
-/-- **Theorem 1.2 (ii)**: from Möbius inversion, (19nov.1) and the Corollary [CorOmega>n]
+/-- **Theorem 1.2 (ii)**: from Möbius inversion, (19nov.1) and Corollary 3.6 [CorOmega>n]
 applied with `ν` in place of `n`, as in the paper. -/
 theorem partII : PartII := by
   intro n hn δ hδ φ hφ g hg κ hκ
@@ -72,7 +72,7 @@ theorem partII : PartII := by
   rw [mobius T _ φ g (summable_unr hφ hg (by linarith) (div_pos_of_le hb hba))]
   exact hC T (le_of_max_le_left hT) (a, b, σ) ⟨hT2, hb, hba, hcop, hσ, hK1, hK2, hab, hω⟩
 
-/-- **Theorem 1.2 (iii)**: from Möbius inversion, (19nov.1) and Proposition [Prop3.1++Irr]
+/-- **Theorem 1.2 (iii)**: from Möbius inversion, (19nov.1) and Proposition 3.8 [Prop3.1++Irr]
 applied with `ν` in place of `n`, as in the paper. -/
 theorem partIII : PartIII := by
   intro n hn δ hδ φ hφ g hg
@@ -111,8 +111,8 @@ theorem partIII : PartIII := by
   rw [mobius T q φ g (summable_unr hφ hg (by linarith) (by linarith))]
   exact hC T (le_of_max_le_left hT) (q, σ) ⟨hT2, hq, hirr, hσ, hK1, hK3, hK4⟩
 
-/-- **Theorem 1.2 (i)**: Möbius inversion, Proposition [PropC_F] for every partition, and
-Proposition [prop:5.2] together with `f̃_c = f_c`, as in the paper. -/
+/-- **Theorem 1.2 (i)**: Möbius inversion, Proposition 6.1 [PropC_F] for every partition,
+and Proposition 6.2 [prop:5.2] together with `f̃_c = f_c` (Proposition 6.3), as in the paper. -/
 theorem partI : PartI := by
   intro n hn δ hδ φ hφ g hg κ hκ
   obtain ⟨C, T₀, hC⟩ := PropC_F hn hδ hφ hg hκ

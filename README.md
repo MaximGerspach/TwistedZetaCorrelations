@@ -1,133 +1,77 @@
 # TwistedZetaCorrelations
-Lean Formalisation of the paper "Twisted Correlations of Zeta Zeros"
 
-## What is here
+Lean formalization of the paper *Twisted Correlations of Zeta Zeros*, joint with Alessandro Fazzari.
 
-- `LeanAI/TwistedCorrelations/Statement.lean`: Theorem 1.2 (`MainTheorem`), frozen.
-- `LeanAI/TwistedCorrelations/Corollaries.lean`: Corollaries 1.3 and 1.4, frozen.
-- `verify-statement.ps1`: checks both frozen files against their SHA-256 fingerprints
-  (`Statement.sha256`, `Corollaries.sha256`).
-- `LeanAI/TwistedCorrelations/Checks.lean`, `CorChecks.lean`: sanity checks of the statements.
-- `LeanAI/TwistedCorrelations/Proof/`: the proofs. `Proof/BLUEPRINT.md` maps each result of the
-  paper to its Lean name and lists every place where the formal proof departs from the paper.
-- `LeanAI/TwistedCorrelations/RESEARCH.md`: what was already formalised elsewhere.
-- `Zeta23/`: ported from Anthropic's formal-math (Apache-2.0); see `Zeta23/PORTED.md`,
-  `Zeta23/LICENSE` and `Zeta23/NOTICE`.
+## The main results
 
-## Status
+The statements were written first, checked against the paper and then frozen.
 
-`TwistedCorrelations.Proof.mainTheorem : MainTheorem` and
-`TwistedCorrelations.Proof.corollaries : Corollaries` are proved with no `sorry`;
-`#print axioms` gives only `propext`, `Classical.choice` and `Quot.sound`.
-Lean v4.34.0-rc1, with Mathlib pinned in `lake-manifest.json`.
+| Paper | Statement | Proof |
+|---|---|---|
+| Theorem 1.2 | `MainTheorem` in `LeanAI/TwistedCorrelations/Statement.lean` | `TwistedCorrelations.Proof.mainTheorem` in `LeanAI/TwistedCorrelations/Proof/Main.lean` |
+| Corollaries 1.3 and 1.4 | `Corollaries` in `LeanAI/TwistedCorrelations/Corollaries.lean` | `TwistedCorrelations.Proof.corollaries` in `LeanAI/TwistedCorrelations/Proof/Cor/Main.lean` |
 
-To check: `lake build`, then `powershell -ExecutionPolicy Bypass -File .\verify-statement.ps1`.
+`R T q φ g` is the twisted `n`-level correlation `R_n^{(q)}(f,T)`: the sum over `n`-tuples of
+distinct nontrivial zeros `1/2 + iγ`, counted with multiplicity, of
+`h₁(γ₁/T) ⋯ hₙ(γₙ/T) · q^{i(γ₁+⋯+γₙ)/n} · f((log T/2π) γ₁, …, (log T/2π) γₙ)`, where the `hⱼ`
+come from weights `gⱼ ∈ C_c^∞(ℝ)` and `f` from a test function `φ ∈ C_c^∞(ℝⁿ)`.  RH is not
+assumed.
 
-## Setup: Lean 4 + Mathlib, set up to work with Claude
+- `PartI`, Theorem 1.2 (i): for `q = a/b` in lowest terms with `ω(a) + ω(b) ≤ n`, under the
+  support conditions (K1), (K2) and `ab ≪ T^σ`,
+  `R = N(T) k(𝐡)/√(ab) · Σ_c ∫ f_c^{(q)} W_c + O(T/√(ab) · ∏_{p | ab} log p/log T)`.
+- `PartII`, Theorem 1.2 (ii): if `ω(a) + ω(b) > n`, then `R ≪ T^{1-δ/4}/√(ab)`.
+- `PartIII`, Theorem 1.2 (iii): for irrational `q` under (K1), (K3) and (K4), `R ≪ T^{1-δ/8}/√q`.
+- `Corollary13`, `Corollary14`: for symmetric `φ`, the main term in terms of the integrals
+  `I_n^{(r)}(f)`, `r = ω(ab)`, up to a relative error `O((1 + log ab)/log T)`; and for `q = p`
+  prime, the main term with the phase `e(-cLy/n)`, with the error of Theorem 1.2 (i).
+- `Convergence`, `CorConvergence`: the series and integrals in the statements converge
+  absolutely.  The paper leaves this implicit; Lean needs it, because it gives a divergent sum
+  or integral the value `0`.
 
-### What this is
+The constants depend only on `n`, `δ`, `φ`, the weights and the constant in `ab ≪ T^σ`.
+`Checks.lean` and `CorChecks.lean` test the definitions on special cases (`q = 1` gives
+Rudnick–Sarnak, `n = 1` gives Landau–Gonek) and show that the hypotheses can be satisfied.
 
-A ready-to-build Lean 4 project pinned against a specific Mathlib commit, plus
-three PowerShell scripts that make the loop between you and Claude tight.
+## Checking it
+
+Install [elan](https://github.com/leanprover/elan), then run in this folder:
 
 ```
-LeanAI/
-├─ lakefile.toml        project config; Mathlib pinned by commit
-├─ lean-toolchain       Lean version (v4.34.0-rc1)
-├─ lake-manifest.json   exact revisions of Mathlib and its dependencies
-├─ LeanAI.lean          root module — import each new file here
-├─ LeanAI/
-│  ├─ Basic.lean        smoke test: if this compiles, you're done
-│  └─ Scratch.lean      your working file
-├─ setup.ps1            one-time install
-├─ check.ps1            build once → logs/build.log
-├─ watch.ps1            rebuild on save → logs/build.log
-└─ logs/                setup.log, build.log  ← Claude reads these
+lake exe cache get          # prebuilt Mathlib, a few GB
+lake build                  # should finish with no errors and no `sorry` warnings
+lake env lean Axioms.lean   # the types of the two proofs, and their axioms
 ```
 
-### One-time setup
+`Axioms.lean` should report `[propext, Classical.choice, Quot.sound]` for both results.  To
+check that the statements are the frozen ones, run `verify-statement.ps1` in PowerShell, or
+compare `sha256sum LeanAI/TwistedCorrelations/Statement.lean` with `Statement.sha256` (and the
+same for `Corollaries`).
 
-Open PowerShell in this folder and run:
+## How the proof is organised
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
-```
+`LeanAI/TwistedCorrelations/Proof/` follows the paper section by section.  `Proof/BLUEPRINT.md`
+maps each result of the paper to its Lean name and lists every place where the formal proof
+departs from the paper's argument.
 
-It installs elan (the Lean toolchain manager), resolves Mathlib, downloads
-Mathlib's **prebuilt** `.olean` cache, and builds. Budget 15–40 minutes and
-about 10 GB of disk — nearly all of it the cache download. It never compiles
-Mathlib from source; that would take hours.
+## Credits
 
-Prerequisites it will try to handle, and complain clearly about if it can't:
-Git for Windows, and VS Code with the `lean4` extension.
+The Lean code in this repository was written by Claude (Anthropic) under Maxim Gerspach's
+direction.
 
-When it finishes, open this folder in VS Code and open `LeanAI\Basic.lean`.
-The Infoview panel on the right shows the goal state at your cursor — that
-panel is the whole reason to work locally rather than in a terminal.
+`Zeta23/` contains 59 files from the `zeta23` directory of
+[anthropics/formal-math](https://github.com/anthropics/formal-math/tree/main/zeta23): the
+explicit formula for `ζ`, estimates for the Gamma factor, and sums over primes.  zeta23 is the
+Lean formalization accompanying L. Alpöge and R. Furman, *More than two thirds of the zeta
+zeros are simple and on the critical line*,
+[arXiv:2608.13637](https://arxiv.org/abs/2608.13637).  Its Lean code was written by Claude
+(Anthropic), directed by the paper's authors and orchestrated by Eric Easley.  Some of its
+files derive from [PrimeNumberTheoremAnd](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd).
+See `Zeta23/PORTED.md`, `Zeta23/LICENSE` and `Zeta23/NOTICE`.
 
-### Daily workflow
+Everything builds on [Mathlib](https://github.com/leanprover-community/mathlib4).
 
-Leave this running in a terminal:
+## License
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\watch.ps1
-```
-
-Now every time a `.lean` file changes, the project rebuilds and the full
-compiler output lands in `logs/build.log`. Claude can read that file directly
-from this folder, so the loop is:
-
-1. You say what you want to prove.
-2. Claude writes or edits a file in `LeanAI\`.
-3. `watch.ps1` rebuilds; Claude reads `logs/build.log` and fixes what broke.
-4. You watch it happen in VS Code's Infoview and steer.
-
-No copy-pasting error messages. If you'd rather build on demand, use
-`check.ps1` instead — same log, one shot.
-
-### How the work splits
-
-Claude keeps a full Mathlib source checkout in its sandbox, pinned to the exact
-commit this project uses. That means it can grep for the real name and exact
-signature of any lemma rather than guessing — which is where most Lean
-iteration time normally goes. What it cannot do is run Mathlib itself; your
-machine is the compiler. Hence `logs/build.log`.
-
-Practically: Claude is good at finding the right lemmas, drafting proof
-skeletons with `sorry` holes, and repairing error messages. You are good at
-saying what's actually worth proving and noticing when a formalisation has
-drifted from the mathematics you meant.
-
-### Adding a file
-
-Create `LeanAI\MyTopic.lean`, then add `import LeanAI.MyTopic` to
-`LeanAI.lean` so `lake build` picks it up.
-
-### Useful in-editor commands
-
-```lean
-#check Nat.succ_le_iff          -- show a lemma's statement
-#print Finset.sum_range_succ    -- show its proof
-example : 2 + 2 = 4 := by exact?    -- search for a closing proof term
-example : 2 + 2 = 4 := by apply?    -- search for applicable lemmas
-open Finset in #check @sum_range_succ
-```
-
-`sorry` leaves a hole and downgrades the error to a warning, so the rest of the
-file still elaborates. Useful for building a proof top-down.
-
-### Troubleshooting
-
-**`lake exe cache get` fails or is very slow.** It pulls from Azure blob
-storage; corporate VPNs and some ISPs throttle it. Rerun — it resumes.
-
-**Red squiggles everywhere in VS Code but `check.ps1` says OK.** The extension
-is still loading Mathlib's oleans; the first file open after a restart takes
-30–60 seconds. Watch the status bar.
-
-**"unknown identifier" for something you're sure exists.** Usually a missing
-import. `import Mathlib` (no suffix) pulls in everything — slow to load but a
-useful diagnostic.
-
-**Anything else.** Run `check.ps1` and tell Claude to read `logs/setup.log` or
-`logs/build.log`.
+Apache License 2.0, see `LICENSE`.  `Zeta23/` keeps its own `LICENSE` and `NOTICE`, also
+Apache 2.0.

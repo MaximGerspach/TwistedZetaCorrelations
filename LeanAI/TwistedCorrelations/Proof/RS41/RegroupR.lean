@@ -374,7 +374,7 @@ theorem exists_glue_eq {σ : Perm (Fin c)} (hσ : orb σ = G) :
 
 /-! ## The signed sum over the permutations with cycles `G` -/
 
-/-- **Step b**: the signed sum of the densities `ρ_σ` over the permutations `σ` whose cycles
+/-- The signed sum of the densities `ρ_σ` over the permutations `σ` whose cycles
 are the blocks of `G` is `∏_{Q ∈ G} (-1)^{|Q|-1} Y_Q`. -/
 theorem sum_cycClass_rho (G : Partn c) (u : Fin c → ℝ) :
     ∑ σ ∈ cycClass G, ((Perm.sign σ : ℤ) : ℝ) * rho σ u = ∏ Q ∈ G.parts, Yloc Q u := by

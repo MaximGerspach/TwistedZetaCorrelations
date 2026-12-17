@@ -1,5 +1,5 @@
 /-
-  Definitions for the proof of Proposition 5.2 [prop:5.2] of the paper (the identity
+  Definitions for the proof of Proposition 6.2 [prop:5.2] of the paper (the identity
   `prop52_identity` in `Distinct.lean`).
 
   The proof follows the paper.  The main terms `MP T a b χ_F` are summed against `μ(F)`;

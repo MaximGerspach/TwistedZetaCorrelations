@@ -1,5 +1,5 @@
 /-
-  **`f̃_c^{(q)} = f_c^{(q)}`** (the proposition after Proposition 5.2 in the paper), assembled
+  **`f̃_c^{(q)} = f_c^{(q)}`** (Proposition 6.3 of the paper), assembled
   from the expansion of the integrand and the Fourier inversion in the block variables.
 -/
 import LeanAI.TwistedCorrelations.Proof.P63.Expand

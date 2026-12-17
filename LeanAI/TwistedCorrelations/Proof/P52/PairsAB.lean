@@ -1,5 +1,5 @@
 /-
-  The main term `MP T a b χ_F` of Proposition 4.2 for `χ_F = pushF F ψ`, written as a sum of
+  The main term `MP T a b χ_F` of Proposition 5.2 for `χ_F = pushF F ψ`, written as a sum of
   integrals over affine subspaces: the blocks of `F` in `S_𝒜`, `S_ℬ` have prescribed sums,
   and the other blocks are paired as in [RS1, Lemma 4.1].  This generalises
   `RS41.MP_one_pushF` (the case `a = b = 1`).

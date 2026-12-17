@@ -1,18 +1,18 @@
 /-
-  Section 3 of the paper: where `A_𝒮(m)` and `Ã_𝒮(m)` can be non-zero.  Lemma 3.2
-  [Lemma3.2], the near-diagonal condition [LemmaDraft.2] and Lemma 3.3 [Lemma3.3], with the
-  variants used later.
+  Section 3 of the paper: where `A_𝒮(m)` and `Ã_𝒮(m)` can be non-zero.  Lemma 3.1
+  [Lemma3.2], the near-diagonal condition Lemma 3.2 [LemmaDraft.2] and Lemma 3.3 [Lemma3.3],
+  with the variants used later.
 
   Proofs, as in the paper.  If `A_𝒮(m) ≠ 0` (or `Ã_𝒮(m) ≠ 0`), the integrand does not vanish
   at some `ξ` with `Σ ξ = -L`.  So `ψ(ξ) ≠ 0`, hence `Σ |ξ_j| ≤ σ`, and every factor is
   non-zero.  With `g_j` vanishing outside `[-R, R]`, `|ξ_j log T ± log m_j| ≤ R/T` for
   `j ∈ 𝒮±`; for `Ã`, also `|ξ_ℓ T log T| ≤ T^{δ/3}` for `ℓ ∈ 𝒮₀`.
-  * Lemma 3.2: `log m_j ≤ |ξ_j| log T + R/T` and `2|ξ_j| ≤ |ξ_j| + |Σ_{i ≠ j} ξ_i + L| ≤ σ + L`;
+  * Lemma 3.1: `log m_j ≤ |ξ_j| log T + R/T` and `2|ξ_j| ≤ |ξ_j| + |Σ_{i ≠ j} ξ_i + L| ≤ σ + L`;
     multiplying, `MN ≤ e^{nR} T^{Σ|ξ_j|} ≤ e^{nR} T^σ`.
-  * [LemmaDraft.2]: `log(M/qN) = Σ_{𝒮₊} (ξ_i log T + log m_i) + Σ_{𝒮₋} (ξ_j log T - log m_j)
+  * Lemma 3.2: `log(M/qN) = Σ_{𝒮₊} (ξ_i log T + log m_i) + Σ_{𝒮₋} (ξ_j log T - log m_j)
     + Σ_{𝒮₀} ξ_ℓ log T`, since `Σ ξ + L = 0` and `L log T = log q`.
   * Lemma 3.3: if `aN ≠ bM`, then `|log(bM/aN)| ≥ |bM - aN|/max(bM, aN) ≫ 1/√(abMN) ≫
-    T^{-1+δ/2}` by (K2), which contradicts [LemmaDraft.2] for large `T`.  (If `Ã ≠ 0` then
+    T^{-1+δ/2}` by (K2), which contradicts Lemma 3.2 for large `T`.  (If `Ã ≠ 0` then
     `σ ≥ 0`, and (K2) gives `δ ≤ 2`.)
 -/
 import LeanAI.TwistedCorrelations.Proof.Sec2.Polar
@@ -149,7 +149,7 @@ theorem log_Nm {n : ℕ} {S : Fin n → Kind} {m : Fin n → ℕ}
   intro j hj
   exact Nat.cast_ne_zero.2 (hm j (by rw [(Finset.mem_filter.1 hj).2]; simp)).ne'
 
-/-- Lemma 3.2 at a point `ξ` of the support where all factors `±` are non-zero. -/
+/-- Lemma 3.1 at a point `ξ` of the support where all factors `±` are non-zero. -/
 theorem bounds {n : ℕ} {g : Fin n → ℝ → ℂ} {R : ℝ} (hR : ∀ j x, g j x ≠ 0 → |x| ≤ R)
     {T q σ : ℝ} (hT : 1 < T) (hq : 1 ≤ q) {S : Fin n → Kind} {m : Fin n → ℕ}
     (hm : ∀ j, S j ≠ Kind.zero → 0 < m j) {ξ : Fin n → ℝ} (hσ : ∑ j, |ξ j| ≤ σ)
@@ -195,7 +195,7 @@ theorem bounds {n : ℕ} {g : Fin n → ℝ → ℂ} {R : ℝ} (hR : ∀ j x, g 
             Fintype.card_fin, nsmul_eq_mul]
       _ ≤ n * |R| + Real.log T * σ := by linarith
 
-/-- [LemmaDraft.2] at a point `ξ` of the hyperplane where all factors are non-zero. -/
+/-- Lemma 3.2 [LemmaDraft.2] at a point `ξ` of the hyperplane where all factors are non-zero. -/
 theorem near_diag {n : ℕ} {g : Fin n → ℝ → ℂ} {R : ℝ} (hR : ∀ j x, g j x ≠ 0 → |x| ≤ R)
     {T q δ : ℝ} (hT : 1 < T) (hq : 1 ≤ q) (hδ : 0 ≤ δ) {S : Fin n → Kind} {m : Fin n → ℕ}
     (hm : ∀ j, S j ≠ Kind.zero → 0 < m j) {ξ : Fin n → ℝ} (hsum : ∑ j, ξ j = -L T q)
@@ -278,7 +278,7 @@ theorem one_le_aux {x y : ℝ} (hy : 0 < y) (hxy : y + 1 ≤ x)
 end Sec3.SupportAux
 
 open Sec3.SupportAux in
-/-- **Lemma 3.2**, parts (i) and (ii) [Lemma3.2] (analogue of [RS1, Lemma 3.2]): if
+/-- **Lemma 3.1**, parts (i) and (ii) [Lemma3.2] (analogue of [RS1, Lemma 3.2]): if
 `A_𝒮^{(q)}(m,T) ≠ 0` then `m_j ≪ T^{(σ+L)/2}` for `j ∈ 𝒮₊ ∪ 𝒮₋`, and `MN ≪ T^σ`. -/
 theorem Lemma3_2 {n : ℕ} (hn : 0 < n) {g : Fin n → ℝ → ℂ} (hg : AreWeights g) :
     ∃ C : ℝ, 0 < C ∧ ∀ T, 1 < T → ∀ q, 1 ≤ q → ∀ σ (ψ : (Fin n → ℝ) → ℂ), SuppIn σ ψ →
@@ -293,7 +293,7 @@ theorem Lemma3_2 {n : ℕ} (hn : 0 < n) {g : Fin n → ℝ → ℂ} (hg : AreWei
 
 namespace Sec3
 
-/-- Lemma 3.2 for `Ã_𝒮(m) ≠ 0`. -/
+/-- Lemma 3.1 for `Ã_𝒮(m) ≠ 0`. -/
 theorem Lemma3_2_til {n : ℕ} (hn : 0 < n) {g : Fin n → ℝ → ℂ} (hg : AreWeights g) :
     ∃ C : ℝ, 0 < C ∧ ∀ T, 1 < T → ∀ q, 1 ≤ q → ∀ δ σ (ψ : (Fin n → ℝ) → ℂ), SuppIn σ ψ →
       ∀ (S : Fin n → Kind) (m : Fin n → ℕ), (∀ j, S j ≠ Kind.zero → 0 < m j) →
@@ -305,7 +305,7 @@ theorem Lemma3_2_til {n : ℕ} (hn : 0 < n) {g : Fin n → ℝ → ℂ} (hg : Ar
   obtain ⟨ξ, hψ, hsum, hk⟩ := SupportAux.Atil_witness hn hA
   exact SupportAux.bounds hR hT hq hm (hs ξ hψ) hsum fun j => (hk j).1
 
-/-- Lemma 3.2 for `A_𝒮(m) - Ã_𝒮(m) ≠ 0`. -/
+/-- Lemma 3.1 for `A_𝒮(m) - Ã_𝒮(m) ≠ 0`. -/
 theorem Lemma3_2_sub {n : ℕ} (hn : 0 < n) {g : Fin n → ℝ → ℂ} (hg : AreWeights g) :
     ∃ C : ℝ, 0 < C ∧ ∀ T, 1 < T → ∀ q, 1 ≤ q → ∀ δ σ (ψ : (Fin n → ℝ) → ℂ), SuppIn σ ψ →
       ∀ (S : Fin n → Kind) (m : Fin n → ℕ), (∀ j, S j ≠ Kind.zero → 0 < m j) →
@@ -355,7 +355,7 @@ theorem wt_mul_Atil_eq_zero {n : ℕ} {g : Fin n → ℝ → ℂ} {R : ℝ}
 
 end Sec3
 
-/-- **The near-diagonal condition** [LemmaDraft.2]: if `Ã_𝒮^{(q)}(m,T) ≠ 0` then
+/-- **Lemma 3.2** [LemmaDraft.2], the near-diagonal condition: if `Ã_𝒮^{(q)}(m,T) ≠ 0` then
 `|log(M/qN)| ≪ T^{-1+δ/3}`. -/
 theorem LemmaDraft_2 {n : ℕ} (hn : 0 < n) {g : Fin n → ℝ → ℂ} (hg : AreWeights g) :
     ∃ C : ℝ, 0 < C ∧ ∀ T, 1 < T → ∀ q, 1 ≤ q → ∀ δ, 0 ≤ δ → ∀ σ (ψ : (Fin n → ℝ) → ℂ),
@@ -407,7 +407,7 @@ theorem Lemma3_3 {n : ℕ} (hn : 0 < n) {g : Fin n → ℝ → ℂ} (hg : AreWei
     calc (a : ℝ) * b = Real.exp (Real.log ((a : ℝ) * b)) := (Real.exp_log (by positivity)).symm
       _ ≤ Real.exp (Real.log T * (2 - δ - σ)) := Real.exp_le_exp.2 hlab
       _ = T ^ (2 - δ - σ) := (Real.rpow_def_of_pos hT0 _).symm
-  -- The bounds of [LemmaDraft.2] and Lemma 3.2.
+  -- The bounds of Lemma 3.2 [LemmaDraft.2] and Lemma 3.1 [Lemma3.2].
   have hlogq := h₁ T hT1 ((a : ℝ) / b) hq δ hδ.le σ ψ hs S m hm hA
   have hMN := (h₂ T hT1 ((a : ℝ) / b) hq δ σ ψ hs S m hm hA).2
   have hx : (Mp S m : ℝ) / ((a : ℝ) / b * Nm S m) = (b * Mp S m) / (a * Nm S m) := by

@@ -1,6 +1,6 @@
 /-
-  Definitions for the proof of `f̃_c^{(q)} = f_c^{(q)}` (`ftil_eq_fc` in `Distinct.lean`; the
-  proposition after Proposition 5.2 in the paper).
+  Definitions for the proof of `f̃_c^{(q)} = f_c^{(q)}` (Proposition 6.3 of the paper,
+  `ftil_eq_fc` in `Distinct.lean`).
 
   The proof follows the paper.  In `f_c^{(q)}` the Dirichlet convolutions are expanded, so that
   the integrand in `y` becomes a finite sum over the factorisations `m` of terms

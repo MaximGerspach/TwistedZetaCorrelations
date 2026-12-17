@@ -1,6 +1,6 @@
 /-
-  Section 6 of the paper: Proposition 6.1 [PropC_F], from Proposition 4.2 and the
-  Corollary [CorOmega>n] applied to `f_F` with `ν` variables.
+  Section 6 of the paper: Proposition 6.1 [PropC_F], from Proposition 5.2 and
+  Corollary 3.6 [CorOmega>n] applied to `f_F` with `ν` variables.
 -/
 import LeanAI.TwistedCorrelations.Proof.MainTerm
 import LeanAI.TwistedCorrelations.Proof.Sec6.CF
@@ -31,7 +31,7 @@ theorem card_primeFactors_prod_le {ι : Type*} [DecidableEq ι] (s : Finset ι) 
           exact Nat.add_le_add_left (ih hs) 1
       _ = s.card + 1 := Nat.add_comm _ _
 
-/-- If `ν < ω(a) + ω(b)` the main term `MP` of Proposition 4.2 in `ν` variables vanishes:
+/-- If `ν < ω(a) + ω(b)` the main term `MP` of Proposition 5.2 in `ν` variables vanishes:
 `a = ∏_{i ∈ 𝒜} m_i` with all `Λ(m_i) ≠ 0` forces `|𝒜| ≥ ω(a)`, and likewise `|ℬ| ≥ ω(b)`. -/
 theorem MP_eq_zero {ν : ℕ} (T : ℝ) (a b : ℕ) (ψ : (Fin ν → ℝ) → ℂ)
     (h : ν < numPrimeFactors a + numPrimeFactors b) : MP T a b ψ = 0 := by
@@ -84,7 +84,7 @@ theorem errI_lower {T : ℝ} (hT : 2 ≤ T) {a b n : ℕ} (ha : 0 < a) (hb : 0 <
         have hp2 : (2 : ℝ) ≤ p := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).two_le
         exact div_le_div_of_nonneg_right (Real.log_le_log (by norm_num) hp2) hL.le
 
-/-- The bound `T^{1-δ/3}/√(ab) (log T)^{ν+2}` of the Corollary [CorOmega>n] is `≪ errI`. -/
+/-- The bound `T^{1-δ/3}/√(ab) (log T)^{ν+2}` of Corollary 3.6 [CorOmega>n] is `≪ errI`. -/
 theorem absorb_errI {n ν : ℕ} {C T δ : ℝ} {a b : ℕ} (hT : 2 ≤ T) (ha : 0 < a) (hb : 0 < b)
     (hω : numPrimeFactors a + numPrimeFactors b ≤ n)
     (hlog : Real.log T ^ (ν + 2 + n) ≤ T ^ (δ / 3)) :

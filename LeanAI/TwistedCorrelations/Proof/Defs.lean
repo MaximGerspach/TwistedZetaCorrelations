@@ -10,7 +10,7 @@
   shifted function `φ^{(q)}`.  The estimates of Sections 2–5 are therefore stated
   for an arbitrary function `ψ` in place of `φ^{(q)}`, uniformly over all `ψ` that
   are bounded by `M` and `M`-Lipschitz (`Tame M ψ`).  This is what Section 6 needs
-  when it applies Proposition 4.2 to the functions `φ_F^{(q)}` with `ν` variables.
+  when it applies Proposition 5.2 to the functions `φ_F^{(q)}` with `ν` variables.
 -/
 import LeanAI.TwistedCorrelations.Statement
 
@@ -179,8 +179,8 @@ def X1 (T : ℝ) : Kind → ℕ → ℝ
 def X {n : ℕ} (T : ℝ) (S : Fin n → Kind) (m : Fin n → ℕ) : Fin n → ℝ :=
   fun j => X1 T (S j) (m j)
 
-/-- `D(T; 𝒮, φ)` of Proposition 3.1++; the size conditions in (1apr.4) are implied by
-`ψ(X_𝒮(m)) ≠ 0` and are therefore not written. -/
+/-- `D(T; 𝒮, φ)` of Proposition 3.7 [Prop3.1++]; the size conditions in (1apr.4) are
+implied by `ψ(X_𝒮(m)) ≠ 0` and are therefore not written. -/
 def Dterm {n : ℕ} (T : ℝ) (a b : ℕ) (ψ : (Fin n → ℝ) → ℂ) (S : Fin n → Kind) : ℂ :=
   ((-1 / Real.log T : ℝ) : ℂ) ^ numS S *
     ∑' m : Fin n → ℕ, if b * Mp S m = a * Nm S m then wt S m * ψ (X T S m) else 0
@@ -235,7 +235,7 @@ def Zpt {n : ℕ} (T : ℝ) (A B : Finset (Fin n)) (m : Fin n → ℕ) (τ : Equ
   else if h' : τ ℓ < τ (τ ℓ) then y ⟨τ ℓ, h'⟩
   else 0
 
-/-- The main term of Proposition 4.2, without the factor `N(T) k(𝐡)/√(ab)`. -/
+/-- The main term of Proposition 5.2, without the factor `N(T) k(𝐡)/√(ab)`. -/
 def MP {n : ℕ} (T : ℝ) (a b : ℕ) (ψ : (Fin n → ℝ) → ℂ) : ℂ :=
   ∑ A : Finset (Fin n), ∑ B : Finset (Fin n),
     if Disjoint A B then

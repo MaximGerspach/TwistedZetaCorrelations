@@ -1,5 +1,5 @@
 /-
-  The remaining steps of the proof of Proposition 5.2: for fixed `(𝒜, ℬ)`, the sum over
+  The remaining steps of the proof of Proposition 6.2: for fixed `(𝒜, ℬ)`, the sum over
   `F_𝒜, F_ℬ` and the factorisations becomes `Σ_{F_𝒞} μ(F_𝒞) MP T 1 1 (φ_{𝒜,ℬ})_{F_𝒞}`;
   [RS1, Theorem 4.1] (also for `|𝒞| = 0`); and the regrouping according to `c = |𝒞|`.
 -/

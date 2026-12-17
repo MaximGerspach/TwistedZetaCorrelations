@@ -55,11 +55,11 @@ theorem RS_Lemma3_9 (r s : ℕ) (K : ℝ) :
         ≤ C * Real.log T ^ (if r = s then 2 * r else 2 * min r s - 2) :=
   RSNT.rs39 r s K
 
-/-- **[RS1, Theorem 4.1]**, in the form used in the proof of Proposition 5.2 [prop:5.2]: for
+/-- **[RS1, Theorem 4.1]**, in the form used in the proof of Proposition 6.2 [prop:5.2]: for
 `χ ∈ C_c^∞(ℝᶜ)` supported in `K(σ)` with `σ < 2`,
 `Σ_{F ∈ Π_c} μ(F) Σ_{pairs} ∫ |y₁ ⋯ y_u| χ_F(Z(y)) dy = ∫ W_c(x) δ((x₁+⋯+x_c)/c) f_χ(x) dx`,
 where `f_χ` is obtained from `χ` by (30mar.1).  The left side is the main term of
-Proposition 4.2 with `a = b = 1`, which does not depend on `T`. -/
+Proposition 5.2 with `a = b = 1`, which does not depend on `T`. -/
 theorem RS_Theorem4_1 {c : ℕ} (hc : 0 < c) {χ : (Fin c → ℝ) → ℂ} (hχ : IsTest χ) {σ : ℝ}
     (hσ : σ < 2) (hs : SuppIn σ χ) (T : ℝ) :
     ∑ F : Finpartition (Finset.univ : Finset (Fin c)), (muPart F : ℂ) * MP T 1 1 (pushF F χ) =
